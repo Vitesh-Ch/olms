@@ -1,0 +1,33 @@
+<svg id="Layer_29" data-name="Layer 29" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="42.432" height="42.429" viewBox="0 0 42.432 42.429">
+  <defs>
+    <linearGradient id="linear-gradient" x1="10.42" y1="-16.408" x2="11.082" y2="7.162" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#4bba5c"/>
+      <stop offset="1" stop-color="#008f83"/>
+    </linearGradient>
+  </defs>
+  <path id="Path_270" data-name="Path 270" d="M4.58,20.24l-1.246.567c-.19-.42-.37-.852-.532-1.282l1.28-.479q.229.606.5,1.195Z" transform="translate(-1.523 9.274)" fill="url(#linear-gradient)"/>
+  <path id="Path_271" data-name="Path 271" d="M28.237,1.17,28.1,2.532q-.694-.068-1.374-.181L26.95,1Q27.587,1.1,28.237,1.17Z" transform="translate(-9.075 39.898)" fill="url(#linear-gradient)"/>
+  <path id="Path_272" data-name="Path 272" d="M8.522,13.212l-1.059.868q-.439-.535-.845-1.1l1.112-.8Q8.111,12.711,8.522,13.212Z" transform="translate(-2.727 20.696)" fill="url(#linear-gradient)"/>
+  <path id="Path_273" data-name="Path 273" d="M3.292,24.091l-1.311.4c-.132-.437-.253-.89-.359-1.339l1.333-.311Q3.1,23.472,3.292,24.091Z" transform="translate(-1.151 2.995)" fill="url(#linear-gradient)"/>
+  <path id="Path_274" data-name="Path 274" d="M2.494,28.074,1.143,28.3q-.112-.68-.18-1.374l1.363-.137Q2.391,27.438,2.494,28.074Z" transform="translate(-0.942 -3.512)" fill="url(#linear-gradient)"/>
+  <path id="Path_275" data-name="Path 275" d="M6.33,16.6l-1.163.725q-.367-.587-.695-1.2l1.207-.646Q5.988,16.046,6.33,16.6Z" transform="translate(-2.05 15.205)" fill="url(#linear-gradient)"/>
+  <path id="Path_276" data-name="Path 276" d="M20.76,3.336l-.483,1.28c-.428-.162-.859-.342-1.279-.532l.567-1.246Q20.152,3.106,20.76,3.336Z" transform="translate(-6.635 36.555)" fill="url(#linear-gradient)"/>
+  <path id="Path_277" data-name="Path 277" d="M14.041,7.446l-.8,1.111q-.564-.4-1.1-.844l.869-1.057q.5.411,1.028.79Z" transform="translate(-4.472 30.001)" fill="url(#linear-gradient)"/>
+  <path id="Path_278" data-name="Path 278" d="M24.437,2,24.122,3.33c-.448-.1-.9-.225-1.339-.36l.4-1.309Q23.8,1.849,24.437,2Z" transform="translate(-7.83 38.647)" fill="url(#linear-gradient)"/>
+  <path id="Path_279" data-name="Path 279" d="M17.277,5.165l-.646,1.207q-.616-.327-1.2-.695l.725-1.163Q16.7,4.859,17.277,5.165Z" transform="translate(-5.509 33.653)" fill="url(#linear-gradient)"/>
+  <path id="Path_280" data-name="Path 280" d="M11.105,10.144l-.935,1q-.507-.474-.981-.981l1-.935q.446.473.917.917Z" transform="translate(-3.539 25.656)" fill="url(#linear-gradient)"/>
+  <path id="Path_281" data-name="Path 281" d="M51.91,52.959l.936-1q.507.474.981.981l-1,.936Q52.382,53.4,51.91,52.959Z" transform="translate(-17.024 -46.321)" fill="url(#linear-gradient)"/>
+  <path id="Path_282" data-name="Path 282" d="M48.983,55.664l.8-1.111q.564.4,1.1.844l-.869,1.057Q49.511,56.043,48.983,55.664Z" transform="translate(-16.1 -50.674)" fill="url(#linear-gradient)"/>
+  <path id="Path_283" data-name="Path 283" d="M54.5,49.9l1.057-.868q.439.535.845,1.1l-1.112.8q-.38-.526-.79-1.029Z" transform="translate(-17.842 -41.371)" fill="url(#linear-gradient)"/>
+  <path id="Path_284" data-name="Path 284" d="M45.771,57.964l.646-1.206q.616.328,1.2.7l-.725,1.163Q46.344,58.271,45.771,57.964Z" transform="translate(-15.086 -54.345)" fill="url(#linear-gradient)"/>
+  <path id="Path_285" data-name="Path 285" d="M60.7,35.222,62.051,35q.112.681.18,1.375l-1.365.133q-.064-.649-.166-1.286Z" transform="translate(-19.799 -17.346)" fill="url(#linear-gradient)"/>
+  <path id="Path_286" data-name="Path 286" d="M56.711,46.54l1.163-.725q.366.588.695,1.2l-1.207.647Q57.055,47.089,56.711,46.54Z" transform="translate(-18.54 -35.902)" fill="url(#linear-gradient)"/>
+  <path id="Path_287" data-name="Path 287" d="M58.5,42.93l1.247-.566c.19.42.37.851.532,1.282L59,44.128Q58.768,43.519,58.5,42.93Z" transform="translate(-19.104 -30.006)" fill="url(#linear-gradient)"/>
+  <path id="Path_288" data-name="Path 288" d="M59.837,39.135l1.31-.4c.133.437.254.89.359,1.34l-1.333.311Q60.025,39.753,59.837,39.135Z" transform="translate(-19.526 -23.783)" fill="url(#linear-gradient)"/>
+  <path id="Path_289" data-name="Path 289" d="M34.966,62.114l.137-1.362q.694.068,1.374.181l-.223,1.35Q35.616,62.182,34.966,62.114Z" transform="translate(-11.676 -60.745)" fill="url(#linear-gradient)"/>
+  <path id="Path_290" data-name="Path 290" d="M42.326,59.832l.483-1.28c.428.162.859.342,1.279.532l-.567,1.246Q42.933,60.062,42.326,59.832Z" transform="translate(-13.999 -57.285)" fill="url(#linear-gradient)"/>
+  <path id="Path_291" data-name="Path 291" d="M38.7,61.22l.311-1.332c.448.1.9.225,1.339.36l-.4,1.309Q39.338,61.37,38.7,61.22Z" transform="translate(-12.854 -59.427)" fill="url(#linear-gradient)"/>
+  <path id="Path_292" data-name="Path 292" d="M2.3,53.215H.933A21.238,21.238,0,0,1,22.148,32v1.369A19.869,19.869,0,0,0,2.3,53.215Z" transform="translate(-0.933 -32)" fill="url(#linear-gradient)"/>
+  <path id="Path_293" data-name="Path 293" d="M51.779,1h1.369A21.239,21.239,0,0,1,31.933,22.215V20.846A19.869,19.869,0,0,0,51.779,1Z" transform="translate(-10.718 20.215)" fill="url(#linear-gradient)"/>
+  <path id="Path_294" data-name="Path 294" d="M40.48,24.74A15.74,15.74,0,1,1,24.74,9,15.74,15.74,0,0,1,40.48,24.74ZM22.687,26.109V36.374h4.005V26.2l2.838-.094-4.79-4.79-4.79,4.79ZM32.952,14.475H16.528v4.106H32.952Z" transform="translate(-3.479 -3.525)" fill="url(#linear-gradient)"/>
+</svg>

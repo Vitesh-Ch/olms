@@ -1,0 +1,272 @@
+[
+  {
+    "section": "FERTILIZERS",
+    "type": "NEW",
+    "category": "MANUFACTURING",
+    "sub_category": "MANUFACTURING_F_LICENSE",
+    "service_code": "1006",
+    "ddo": "27030102004",
+    "amount": "12000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "RENEWAL",
+    "category": "MANUFACTURING",
+    "sub_category": "MANUFACTURING_F_LICENSE",
+    "service_code": "1007",
+    "ddo": "27030102004",
+    "amount": "12000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "AMENDMENT",
+    "category": "MANUFACTURING",
+    "sub_category": "MANUFACTURING_F_LICENSE",
+    "service_code": "1013",
+    "ddo": "27030102004",
+    "amount": "2000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "NEW",
+    "category": "MANUFACTURING",
+    "sub_category": "MANUFACTURING_A2_LICENSE",
+    "service_code": "1006",
+    "ddo": "27030102004",
+    "amount": "9000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "RENEWAL",
+    "category": "MANUFACTURING",
+    "sub_category": "MANUFACTURING_A2_LICENSE",
+    "service_code": "1007",
+    "ddo": "27030102004",
+    "amount": "9000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "AMENDMENT",
+    "category": "MANUFACTURING",
+    "sub_category": "MANUFACTURING_A2_LICENSE",
+    "service_code": "1013",
+    "ddo": "27030102004",
+    "amount": "2000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "NEW",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_DISTRICT",
+    "service_code": "1015",
+    "ddo": "27030102004",
+    "amount": "9000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "RENEWAL",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_DISTRICT",
+    "service_code": "1016",
+    "ddo": "27030102004",
+    "amount": "9000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "AMENDMENT",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_DISTRICT",
+    "service_code": "1013",
+    "ddo": "27030102004",
+    "amount": "2000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "NEW",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_DIVISIONAL",
+    "service_code": "1015",
+    "ddo": "27030102004",
+    "amount": "9000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "RENEWAL",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_DIVISIONAL",
+    "service_code": "1016",
+    "ddo": "27030102004",
+    "amount": "9000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "AMENDMENT",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_DIVISIONAL",
+    "service_code": "1013",
+    "ddo": "27030102004",
+    "amount": "2000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "NEW",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_STATE",
+    "service_code": "1015",
+    "ddo": "27030102004",
+    "amount": "9000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "RENEWAL",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_STATE",
+    "service_code": "1016",
+    "ddo": "27030102004",
+    "amount": "9000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "AMENDMENT",
+    "category": "WHOLESALE",
+    "sub_category": "WHOLESALE_STATE",
+    "service_code": "1013",
+    "ddo": "27030102004",
+    "amount": "2000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "NEW",
+    "category": "RETAIL",
+    "sub_category": "",
+    "service_code": "1011",
+    "ddo": "27030102004",
+    "amount": "5000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "RENEWAL",
+    "category": "RETAIL",
+    "sub_category": "",
+    "service_code": "1012",
+    "ddo": "27030102004",
+    "amount": "5000"
+  },
+  {
+    "section": "FERTILIZERS",
+    "type": "AMENDMENT",
+    "category": "RETAIL",
+    "sub_category": "",
+    "service_code": "1013",
+    "ddo": "27030102004",
+    "amount": "1000"
+  },
+  {
+    "section": "SEEDS",
+    "type": "NEW",
+    "category": "MARKETING",
+    "sub_category": "",
+    "service_code": "1017",
+    "ddo": "27030102004",
+    "amount": "1000"
+  },
+  {
+    "section": "SEEDS",
+    "type": "RENEWAL",
+    "category": "MARKETING",
+    "sub_category": "",
+    "service_code": "1022",
+    "ddo": "27030102004",
+    "amount": "500"
+  },
+  {
+    "section": "SEEDS",
+    "type": "AMENDMENT",
+    "category": "MARKETING",
+    "sub_category": "",
+    "service_code": "1002",
+    "ddo": "27030102004",
+    "amount": "50"
+  },
+  {
+    "section": "SEEDS",
+    "type": "NEW",
+    "category": "MARKETING",
+    "sub_category": "NOTIFIED",
+    "service_code": "1017",
+    "ddo": "27030102004",
+    "amount": "1000"
+  },
+  {
+    "section": "SEEDS",
+    "type": "RENEWAL",
+    "category": "MARKETING",
+    "sub_category": "NOTIFIED",
+    "service_code": "1022",
+    "ddo": "27030102004",
+    "amount": "500"
+  },
+  {
+    "section": "SEEDS",
+    "type": "AMENDMENT",
+    "category": "MARKETING",
+    "sub_category": "NOTIFIED",
+    "service_code": "1002",
+    "ddo": "27030102004",
+    "amount": "50"
+  },
+  {
+    "section": "SEEDS",
+    "type": "NEW",
+    "category": "MARKETING",
+    "sub_category": "NON_NOTIFIED",
+    "service_code": "1017",
+    "ddo": "27030102004",
+    "amount": "1000"
+  },
+  {
+    "section": "SEEDS",
+    "type": "RENEWAL",
+    "category": "MARKETING",
+    "sub_category": "NON_NOTIFIED",
+    "service_code": "1022",
+    "ddo": "27030102004",
+    "amount": "500"
+  },
+  {
+    "section": "SEEDS",
+    "type": "AMENDMENT",
+    "category": "MARKETING",
+    "sub_category": "NON_NOTIFIED",
+    "service_code": "1002",
+    "ddo": "27030102004",
+    "amount": "50"
+  },
+  {
+    "section": "SEEDS",
+    "type": "NEW",
+    "category": "MARKETING",
+    "sub_category": "BOTH",
+    "service_code": "1017",
+    "ddo": "27030102004",
+    "amount": "1000"
+  },
+  {
+    "section": "SEEDS",
+    "type": "RENEWAL",
+    "category": "MARKETING",
+    "sub_category": "BOTH",
+    "service_code": "1022",
+    "ddo": "27030102004",
+    "amount": "500"
+  },
+  {
+    "section": "SEEDS",
+    "type": "AMENDMENT",
+    "category": "MARKETING",
+    "sub_category": "BOTH",
+    "service_code": "1002",
+    "ddo": "27030102004",
+    "amount": "50"
+  }
+]

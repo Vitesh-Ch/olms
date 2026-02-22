@@ -1,0 +1,6 @@
+export enum DesignationType {
+    PROPRIEATOR = "PROPRIEATOR",
+    CHAIRMAN = "CHAIRMAN",
+    MANAGING_DIRECTOR = "MANAGING DIRECTOR",
+    OTHERS = "OTHERS"
+}

@@ -1,0 +1,6 @@
+export enum FormulationType {
+    GRANULES = "GRANULES",
+    LIQUIDS = "LIQUIDS",
+    WETTABLE_GRANULES = "WETTABLE_GRANULES",
+    POWDER = "POWDER",
+}

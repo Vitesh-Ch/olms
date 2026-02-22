@@ -1,0 +1,134 @@
+{
+    "districtLicenseCodes": [
+        {
+            "district": "Alluri Sitharama Raju",
+            "licenseCode": "ASR",
+            "code": "745"
+        },
+        {
+            "district": "Anakapalli",
+            "licenseCode": "AKP",
+            "code": "744"
+        },
+        {
+            "district": "Ananthapuramu",
+            "licenseCode": "ATP",
+            "code": "502"
+        },
+        {
+            "district": "Annamayya",
+            "licenseCode": "ANM",
+            "code": "753"
+        },
+        {
+            "district": "Bapatla",
+            "licenseCode": "BPT",
+            "code": "750"
+        },
+        {
+            "district": "Chittoor",
+            "licenseCode": "CTR",
+            "code": "503"
+        },
+        {
+            "district": "Dr. B.R. Ambedkar Konaseema",
+            "licenseCode": "KNS",
+            "code": "747"
+        },
+        {
+            "district": "East Godavari",
+            "licenseCode": "EGD",
+            "code": "505"
+        },
+        {
+            "district": "Eluru",
+            "licenseCode": "ELR",
+            "code": "748"
+        },
+        {
+            "district": "Guntur",
+            "licenseCode": "GNT",
+            "code": "506"
+        },
+        {
+            "district": "Kakinada",
+            "licenseCode": "KKD",
+            "code": "746"
+        },
+        {
+            "district": "Krishna",
+            "licenseCode": "KRI",
+            "code": "510"
+        },
+        {
+            "district": "Kurnool",
+            "licenseCode": "KNL",
+            "code": "511"
+        },
+        {
+            "district": "Nandyal",
+            "licenseCode": "NDL",
+            "code": "755"
+        },
+        {
+            "district": "Ntr",
+            "licenseCode": "NTR",
+            "code": "749"
+        },
+        {
+            "district": "Palnadu",
+            "licenseCode": "PND",
+            "code": "751"
+        },
+        {
+            "district": "Parvathipuram Manyam",
+            "licenseCode": "PPM",
+            "code": "743"
+        },
+        {
+            "district": "Prakasam",
+            "licenseCode": "PKM",
+            "code": "517"
+        },
+        {
+            "district": "Srikakulam",
+            "licenseCode": "SKM",
+            "code": "519"
+        },
+        {
+            "district": "Sri Potti Sriramulu Nellore",
+            "licenseCode": "NLR",
+            "code": "515"
+        },
+        {
+            "district": "Sri Sathya Sai",
+            "licenseCode": "SSS",
+            "code": "754"
+        },
+        {
+            "district": "Tirupati",
+            "licenseCode": "TPT",
+            "code": "752"
+        },
+        {
+            "district": "Visakhapatnam",
+            "licenseCode": "VSP",
+            "code": "520"
+        },
+        {
+            "district": "Vizianagaram",
+            "licenseCode": "VZM",
+            "code": "521"
+        },
+        {
+            "district": "West Godavari",
+            "licenseCode": "WGD",
+            "code": "523"
+        },
+        {
+            "district": "Y.S.R.",
+            "licenseCode": "KDP",
+            "code": "504"
+        }
+    ]
+}

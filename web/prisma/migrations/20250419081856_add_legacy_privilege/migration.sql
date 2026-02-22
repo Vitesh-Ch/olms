@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "Privilege" ADD VALUE 'PESTICIDES_LEGACY_READ';

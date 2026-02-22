@@ -1,0 +1,111 @@
+{
+    "applicantDetails": {
+       "id": "12345",
+       "fullName": "John Doe",
+       "fatherName": "Robert Doe",
+       "age": 35,
+       "mobileNumber": "9876543210",
+       "aadharNumber": "1234-5678-9012",
+       "companyName": "Agri Seeds Pvt Ltd",
+       "gstNumber": "29ABCDE1234F1Z5",
+       "landLineNumber": "080-12345678",
+       "panNumber": "ABCDE1234F",
+       "emailID": "johndoe@example.com",
+       "photo": { "name": "photo.jpg", "url": "https://example.com/photo.jpg" },
+       "isDeleted": false,
+       "createdTimeStamp": "2024-09-28T12:00:00Z",
+       "updatedTimeStamp": "2024-09-29T12:00:00Z"
+     },
+     "postalAddress": {
+       "doorNo": "101",
+       "location": "Main Street",
+       "vtc": "Village A",
+       "mmc": "Municipality X",
+       "subDivision": "Sub-Div A",
+       "district": "District Y",
+       "state": "State Z",
+       "pinCode": "560001",
+       "jurisdiction": { "name": "Zone 1", "code": "JUR001" }
+     },
+     "permanentAddress": {
+       "doorNo": "202",
+       "location": "Second Street",
+       "vtc": "Village B",
+       "mmc": "Municipality Y",
+       "district": "District Z",
+       "state": "State X",
+       "pinCode": "560002"
+     },
+     "firmDetails": {
+       "firmName": "Agri Seeds Pvt Ltd",
+       "firmCapacity": "PROPRIETOR",
+       "firmType": "PROPRIETORSHIP"
+     },
+     "saleAddress": {
+       "doorNo": "303",
+       "location": "Market Road",
+       "vtc": "Village C",
+       "mmc": "Municipality Z",
+       "district": "District X",
+       "state": "State Y",
+       "pinCode": "560003"
+     },
+     "storageAddresses": [
+       {
+         "doorNo": "404",
+         "location": "Warehouse Lane",
+         "vtc": "Village D",
+         "mmc": "Municipality A",
+         "district": "District B",
+         "state": "State C",
+         "pinCode": "560004"
+       }
+     ],
+     "convictedDetails": {
+       "isConvicted": false,
+       "convictedDescription": "",
+       "convictedDocs": []
+     },
+     "responsiblePersons": [
+       {
+         "name": "Alice Smith",
+         "age": 40,
+         "fatherName": "Michael Smith",
+         "designation": "Manager",
+         "residentialAddress": "789 Street, City P",
+         "postalAddress": "P.O. Box 567, City P",
+         "mobileNumber": "9876543211",
+         "aadhaar": "2345-6789-0123",
+         "responsibleFor": { "type": "Quality Control" },
+         "createdTimeStamp": "2024-09-28T12:00:00Z",
+         "updatedTimeStamp": "2024-09-29T12:00:00Z"
+       }
+     ],
+     "sourceCertificateDetails": [
+       {
+         "slNo": "001",
+         "firmName": "Seed Supplier Ltd",
+         "firmAddress": "Supply Street, City Q",
+         "licenseNumber": "LIC123456",
+         "expiryDate": "2025-12-31",
+         "url": "https://example.com/license.pdf",
+         "cropKind": "Wheat"
+       }
+     ],
+     "requiredDocuments": {
+       "legalDocuments": [{ "name": "legal_doc.pdf", "url": "https://example.com/legal.pdf" }],
+       "dayToDayActivities": [{ "name": "activity.pdf", "url": "https://example.com/activity.pdf" }],
+       "signature": { "name": "signature.png", "url": "https://example.com/signature.png" },
+       "chalana": [{ "name": "chalana1.pdf", "url": "https://example.com/chalana1.pdf" }],
+       "requestLetter": [{ "name": "request_letter.pdf", "url": "https://example.com/request.pdf" }],
+       "applicationInFormA": [{ "name": "formA.pdf", "url": "https://example.com/formA.pdf" }],
+       "proofOfOwnership": [{ "name": "ownership.pdf", "url": "https://example.com/ownership.pdf" }],
+       "legalCorrespondenceBioData": [{ "name": "bio_data.pdf", "url": "https://example.com/bio.pdf" }],
+       "dayToDayAdminBio": [{ "name": "admin_bio.pdf", "url": "https://example.com/admin_bio.pdf" }],
+       "selfDeclaration": [{ "name": "self_declaration.pdf", "url": "https://example.com/self_declaration.pdf" }],
+       "sourceCertificate": [{ "name": "source_certificate.pdf", "url": "https://example.com/source_certificate.pdf" }],
+       "otherDocs": [{ "name": "other_doc.pdf", "url": "https://example.com/other_doc.pdf" }]
+     }
+ }
+ 
+  

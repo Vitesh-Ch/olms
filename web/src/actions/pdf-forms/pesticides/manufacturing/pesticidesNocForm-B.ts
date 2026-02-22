@@ -1,0 +1,322 @@
+'use server'
+import { getDistrictName, getMandalName, getVillageName } from "@/components/utils/helpers";
+import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { getpesticideNocFormDataById } from "@/actions/pesticides/manufacturing/state/pesticidesNocFormB";
+import fs from 'fs';
+import { FormPdfWithData } from "@/sharedinterfaces/additionalInterfaces/formPdfWithData.interface";
+import { savePdf } from "@/components/utils/getPdf";
+import { setPdfInPesticidesNocApplication } from "./pesticidesNocSnapshot";
+
+export async function generateNocFormB(id: string, token: string, isSigned: boolean = false,) {
+    try {
+        const application = await getpesticideNocFormDataById(id, token);
+        if (!application || !application.formData) {
+            throw new Error("Form data not found");
+        }
+
+        const formData = application.formData;
+        const companyName = formData.applicantDetails.companyName;
+        const appliedPersonName = formData.nocDetails.appliedPersonName;
+        const location = formData.manufacturingAddress;
+        const companyDetails = formData.companyDetails;
+
+        const pdfDoc = await PDFDocument.create();
+        let page = pdfDoc.addPage([595, 842]);
+        let { width, height } = page.getSize();
+        const titleFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+        const textFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+        const formatAddress = (location: any) => {
+            if (!location) return "";
+            return [
+                location.doorNo,
+                location.location,
+                location.vtc ? getVillageName(location.district, location.mmc, location.vtc) : '',
+                location.mmc ? getMandalName(location.district, location.mmc) : '',
+                location.district ? getDistrictName(location.district) : '',
+                location.state ? location.state : 'Andhra Pradesh',
+                `Pin Code: ${location.pinCode}`
+            ].filter(Boolean).join(", ");
+        };
+
+        const imageBuffer = await fs.promises.readFile("./public/assets/ap-logo-new.png");
+        const image = await pdfDoc.embedPng(imageBuffer);
+
+        const borderMargin = 20;
+
+        const drawHeaderAndBorders = (page: any, includeHeader: boolean) => {
+            page.drawRectangle({
+                x: borderMargin,
+                y: borderMargin,
+                width: width - 2 * borderMargin,
+                height: height - 2 * borderMargin,
+                borderWidth: 2,
+                borderColor: rgb(0, 0, 0)
+            });
+            page.drawRectangle({
+                x: borderMargin + 5,
+                y: borderMargin + 5,
+                width: width - 2 * (borderMargin + 5),
+                height: height - 2 * (borderMargin + 5),
+                borderWidth: 1,
+                borderColor: rgb(0, 0, 0)
+            });
+
+            if (includeHeader) {
+                const centerX = width / 2;
+                const topPadding = 20;
+                page.drawText('GOVERNMENT OF ANDHRAPRADESH', {
+                    x: centerX - 150,
+                    y: height - topPadding - 40,
+                    size: 16,
+                    font: titleFont,
+                    color: rgb(0, 0, 0),
+                });
+                page.drawLine({
+                    start: { x: centerX - 150, y: height - topPadding - 43 },
+                    end: { x: centerX + 143, y: height - topPadding - 43 },
+                    thickness: 1,
+                    color: rgb(0, 0, 0),
+                });
+
+                page.drawText('DEPARTMENT OF AGRICULTURE', {
+                    x: centerX - 130,
+                    y: height - topPadding - 65,
+                    size: 16,
+                    font: titleFont,
+                    color: rgb(0, 0, 0),
+                });
+                page.drawLine({
+                    start: { x: centerX - 130, y: height - topPadding - 68 },
+                    end: { x: centerX + 129, y: height - topPadding - 68 },
+                    thickness: 1,
+                    color: rgb(0, 0, 0),
+                });
+
+                page.drawImage(image, {
+                    x: centerX - 25,
+                    y: height - topPadding - 140,
+                    width: 50,
+                    height: 50,
+                });
+
+                page.drawText('Form-B', {
+                    x: centerX - 28,
+                    y: height - topPadding - 165,
+                    size: 16,
+                    font: titleFont,
+                    color: rgb(0, 0, 0),
+                });
+                page.drawLine({
+                    start: { x: centerX - 30, y: height - topPadding - 168 },
+                    end: { x: centerX + 30, y: height - topPadding - 168 },
+                    thickness: 1,
+                    color: rgb(0, 0, 0),
+                });
+                page.drawText('NOC for Additional Factory Address', {
+                    x: centerX - 140,
+                    y: height - topPadding - 200,
+                    size: 16,
+                    font: titleFont,
+                    color: rgb(0, 0, 0),
+                });
+            }
+        };
+
+        const addNewPage = (includeHeader = false) => {
+            page = pdfDoc.addPage([595, 842]);
+            ({ width, height } = page.getSize());
+            yPosition = height - 100;
+            drawHeaderAndBorders(page, includeHeader);
+        };
+
+        drawHeaderAndBorders(page, true);
+        const wrapText = (text: string, maxWidth: number, font: any, fontSize: number): string[] => {
+            const cleanedText = text.replace(/\n/g, ' ').replace(/\r/g, '');
+            const words = cleanedText.split(" ");
+            const lines: string[] = [];
+            let currentLine = '';
+
+            words.forEach((word) => {
+                const testLine = currentLine ? `${currentLine} ${word}` : word;
+                const testWidth = font.widthOfTextAtSize(testLine, fontSize);
+
+                if (testWidth <= maxWidth) {
+                    currentLine = testLine;
+                } else {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word;
+                }
+            });
+
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        };
+
+        let yPosition = height - 250;
+        const lineHeight = 25;
+        const pointSpacing = 10;
+        const maxWidth = width - 2 * (borderMargin + 12);
+
+        const points = [
+            `1. This is to certify that the undersigned has "No Objection" for endorsement of the factory address of M/s. ${companyName} premises situated at ${formatAddress(location)} as an additional manufacturing unit in the following registration certificate issued by RC, of M/s ${companyName}.`,
+            `2. The NOC is being issued on verification of the original certificate of registration.`,
+            `3. This endorsement permission is subject to the condition that the Company shall not undertake any manufacturing activity of the above insecticide in the said premises until the address is endorsed in CIB certificates by the CIB Registration Authority and in Manufacturing License by the concerned Licensing Authority.`
+        ];
+
+        points.forEach((point) => {
+            const wrappedLines = wrapText(point, maxWidth, textFont, 12);
+
+            wrappedLines.forEach((line) => {
+                if (yPosition < borderMargin + 60) {
+                    addNewPage(false);
+                }
+                page.drawText(line, {
+                    x: borderMargin + 12,
+                    y: yPosition,
+                    size: 12,
+                    font: textFont,
+                    color: rgb(0, 0, 0),
+                });
+                yPosition -= lineHeight;
+            });
+
+            yPosition -= pointSpacing;
+        });
+        const tableHeader = [
+            "SI.No", "Name of Product", "Category of Registration", "Certificate of Registration No"
+        ];
+        const columnWidths = [40, 150, 150, 190];
+
+        const drawTableHeader = () => {
+            let xPosition = borderMargin + 12;
+            tableHeader.forEach((header, index) => {
+                page.drawRectangle({
+                    x: xPosition,
+                    y: yPosition - 20,
+                    width: columnWidths[index],
+                    height: 20,
+                    borderWidth: 1,
+                    borderColor: rgb(0, 0, 0),
+                });
+                page.drawText(header, {
+                    x: xPosition + 5,
+                    y: yPosition - 15,
+                    size: 12,
+                    font: textFont,
+                    color: rgb(0, 0, 0),
+                });
+                xPosition += columnWidths[index];
+            });
+            yPosition -= 20;
+        };
+
+        drawTableHeader();
+
+        companyDetails.forEach((detail: { productName: any; categoryofRegistration: any; registrationNo: any; }, index: number) => {
+            if (yPosition < borderMargin + 60) {
+                addNewPage(false);
+                drawTableHeader();
+            }
+
+            let xPosition = borderMargin + 12;
+            const row = [
+                (index + 1).toString(),
+                detail.productName,
+                detail.categoryofRegistration,
+                detail.registrationNo
+            ];
+            row.forEach((cell, cellIndex) => {
+                page.drawRectangle({
+                    x: xPosition,
+                    y: yPosition - 20,
+                    width: columnWidths[cellIndex],
+                    height: 20,
+                    borderWidth: 1,
+                    borderColor: rgb(0, 0, 0),
+                });
+                page.drawText(cell, {
+                    x: xPosition + 5,
+                    y: yPosition - 15,
+                    size: 12,
+                    font: textFont,
+                    color: rgb(0, 0, 0),
+                });
+                xPosition += columnWidths[cellIndex];
+            });
+            yPosition -= 20;
+        });
+
+        if (yPosition < borderMargin + 200) {
+            addNewPage(false);
+        }
+
+        if (yPosition < borderMargin + 60) {
+            addNewPage(false);
+            yPosition = height - 100;
+        }
+        yPosition -= 20;
+        page.drawText('Place:', {
+            x: borderMargin + 12,
+            y: yPosition,
+            size: 12,
+            font: textFont,
+            color: rgb(0, 0, 0),
+        });
+        page.drawText('Date:', {
+            x: borderMargin + 12,
+            y: yPosition - 20,
+            size: 12,
+            font: textFont,
+            color: rgb(0, 0, 0),
+        });
+
+        const licensingAuthorityText = 'Licensing Authority';
+        const textWidth = textFont.widthOfTextAtSize(licensingAuthorityText, 12);
+        page.drawText(licensingAuthorityText, {
+            x: width - borderMargin - textWidth - 30,
+            y: yPosition - 10,
+            size: 12,
+            font: textFont,
+            color: rgb(0, 0, 0),
+        });
+        yPosition -= 60;
+        const toSectionText = ` 
+        To
+        The Secretary,
+        Central Insecticides Board & Registration Committee,
+        Directorate of Plant Protection, Quarantine & Storage,
+        NH- IV, Faridabad, Haryana-121001
+
+        Copy to M/s. ${companyName}`;
+
+        const toSectionLines = toSectionText.split('\n');
+        toSectionLines.forEach((line) => {
+            if (yPosition < borderMargin + 20) {
+                addNewPage(false);
+                yPosition = height - 100;
+            }
+            page.drawText(line, {
+                x: borderMargin - 15,
+                y: yPosition,
+                size: 12,
+                font: textFont,
+                color: rgb(0, 0, 0),
+            });
+            yPosition -= 15;
+        });
+        const pdfBytes = await pdfDoc.save();
+        const base64string = Buffer.from(pdfBytes).toString('base64');
+        const doc = await savePdf(pdfBytes, 'pdf', id, 'Pesticides-NOC-Form-B')
+        await setPdfInPesticidesNocApplication(application, doc, token);
+        const formPdfWithData: FormPdfWithData = {
+            formName: "NocFormB",
+            pdf: pdfBytes,
+            base64: base64string,
+            formData: JSON.parse(JSON.stringify(application.formData)),
+        };
+        return formPdfWithData;
+    } catch (error) {
+        console.error("Error generating NOC Form B:", error);
+        throw new Error(error instanceof Error ? error.message : 'Error generating NOC Form B');
+    }
+}

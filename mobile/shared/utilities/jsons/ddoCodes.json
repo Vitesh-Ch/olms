@@ -1,0 +1,132 @@
+[
+    {
+        "district_Name": "Ananthapuram",
+        "district_Code": "502",
+        "DDO_Code": "10010102007"
+    },
+    {
+        "district_Name": "Vizianagaram",
+        "district_Code": "521",
+        "DDO_Code": "22010102005"
+    },
+    {
+        "district_Name": "Visakhapatnam",
+        "district_Code": "520",
+        "DDO_Code": "02010102002"
+    },
+    {
+        "district_Name": "Annamayya",
+        "district_Code": "753",
+        "DDO_Code": "84010102001"
+    },
+    {
+        "district_Name": "Tirupathi",
+        "district_Code": "752",
+        "DDO_Code": "86010102001"
+    },
+    {
+        "district_Name": "East Godavari",
+        "district_Code": "505",
+        "DDO_Code": "69010102001"
+    },
+    {
+        "district_Name": "West Godavari",
+        "district_Code": "523",
+        "DDO_Code": "70010102001"
+    },
+    {
+        "district_Name": "Kakinada",
+        "district_Code": "746",
+        "DDO_Code": "03010102004"
+    },
+    {
+        "district_Name": "YSR Kadapa",
+        "district_Code": "504",
+        "DDO_Code": "12010102008"
+    },
+    {
+        "district_Name": "ASR",
+        "district_Code": "745",
+        "DDO_Code": "64010102001"
+    },
+    {
+        "district_Name": "SPSR Nellore",
+        "district_Code": "515",
+        "DDO_Code": "08010102002"
+    },
+    {
+        "district_Name": "Bapatla",
+        "district_Code": "750",
+        "DDO_Code": "75010102001"
+    },
+    {
+        "district_Name": "Prakasam",
+        "district_Code": "517",
+        "DDO_Code": "07010102001"
+    },
+    {
+        "district_Name": "Chittoor",
+        "district_Code": "503",
+        "DDO_Code": "11010102002"
+    },
+    {
+        "district_Name": "Palnadu",
+        "district_Code": "751",
+        "DDO_Code": "76010102001"
+    },
+    {
+        "district_Name": "Anakapalli",
+        "district_Code": "744",
+        "DDO_Code": "66010102001"
+    },
+    {
+        "district_Name": "Krishna",
+        "district_Code": "510",
+        "DDO_Code": "05010102002"
+    },
+    {
+        "district_Name": "Dr.B.R.A Konaseema",
+        "district_Code": "747",
+        "DDO_Code": "68010102001"
+    },
+    {
+        "district_Name": "NTR",
+        "district_Code": "749",
+        "DDO_Code": "73010102001"
+    },
+    {
+        "district_Name": "Srikakulam",
+        "district_Code": "519",
+        "DDO_Code": "01010102004"
+    },
+    {
+        "district_Name": "Sri Satya Sai",
+        "district_Code": "754",
+        "DDO_Code": "82010102001"
+    },
+    {
+        "district_Name": "PVP Manyam",
+        "district_Code": "743",
+        "DDO_Code": "63010102001"
+    },
+    {
+        "district_Name": "Kurnool",
+        "district_Code": "511",
+        "DDO_Code": "09010102001"
+    },
+    {
+        "district_Name": "Nandyal",
+        "district_Code": "755",
+        "DDO_Code": "80010102001"
+    },
+    {
+        "district_Name": "Eluru",
+        "district_Code": "748",
+        "DDO_Code": "04010102006"
+    },
+    {
+        "district_Name": "Guntur",
+        "district_Code": "506",
+        "DDO_Code": "06010102002"
+    }
+]

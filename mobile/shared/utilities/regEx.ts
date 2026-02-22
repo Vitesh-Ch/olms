@@ -1,0 +1,18 @@
+export const patterns = {
+  full_name: /^[A-Za-z\s]+$/,
+  no_extra_spaces: /^(?!.*\s{2,})(?!^\s|\s$).*$/,
+  mobile_number: /^[6789]\d*$/,
+  number: /^\d*$/,
+  aadhar_number: /^\d{12}$/,
+  gst_number: /^\d{2}[A-Z]{5}\d{4}[A-Z]{1}\d{1}[A-Z]{1}[A-Za-z0-9]{1}$/,
+  pan_number: /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/,
+  age: /^\d+$/,
+  company_name: /^[A-Za-z0-9&.,' -]+$/,
+  landline_number: /^\d{8,11}$/,
+  pincode: /^\d{6}$/,
+  upperAlphaNumericNoSpaces: /^([A-Z0-9().\-]+( [A-Z0-9().\-]+)*)(, ?([A-Z0-9().\-]+( [A-Z0-9().\-]+)*))*$/,
+  commaSeparatedUpperAlphaNumericNoSpaces: /^([A-Z0-9()-]+)(, ?[A-Z0-9()-]+)*$/,
+  extra_spaces: /^(?!.* {2}).*$/,
+  special_Char: /^[^=+\-@*]*$/,
+  door_number:/^[^=+@*]*$/,
+};

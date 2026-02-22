@@ -1,0 +1,380 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Staff {
+  id                String              @id @default(uuid()) @db.Uuid
+  name              String              @map("name") @db.VarChar(100)
+  mobileNumber      String?             @unique @map("mobile_number") @db.VarChar(10)
+  isDeleted         Boolean             @default(false) @map("is_deleted")
+  createdTimeStamp  DateTime            @default(now()) @map("created_timestamp")
+  updatedTimeStamp  DateTime?           @updatedAt @map("updated_timestamp")
+  address           String?             @map("address")
+  dob               DateTime?           @map("dob")
+  email             String?             @map("email") @db.VarChar(100)
+  empId             String              @map("emp_id")
+  gender            Gender?
+  loginType         LoginType           @map("login_type")
+  officialEmail     String?             @map("official_email") @db.VarChar(100)
+  password          String?             @map("password") @db.VarChar(255)
+  photo             Json?               @map("photo")
+  privileges        Privilege[]
+  role              Role
+  status            Status
+  username          String?             @unique @map("username") @db.VarChar(100)
+  lastLoginTime     DateTime?           @map("last_login_time")
+  processedStatuses ApplicationStatus[]
+  staffDesignations StaffDesignation[]
+  seasonalInspections SeasonalInspection[]
+
+  @@map("staff")
+}
+
+model Designation {
+  id                String             @id @default(uuid()) @db.Uuid
+  department        Department
+  designation       String             @map("designation") @db.VarChar(100)
+  isDeleted         Boolean            @default(false) @map("is_deleted")
+  createdTimeStamp  DateTime           @default(now()) @map("created_timestamp")
+  updatedTimeStamp  DateTime?          @updatedAt @map("updated_timestamp")
+  staffDesignations StaffDesignation[]
+
+  @@map("designation")
+}
+
+model StaffDesignation {
+  id               String        @id @default(uuid()) @db.Uuid
+  staffId          String        @map("staff_id") @db.Uuid
+  designationId    String        @map("designation_id") @db.Uuid
+  jurisdictionId   String?       @map("jurisdiction_id") @db.Uuid
+  isDeleted        Boolean       @default(false) @map("is_deleted")
+  createdTimeStamp DateTime      @default(now()) @map("created_timestamp")
+  updatedTimeStamp DateTime?     @updatedAt @map("updated_timestamp")
+  designation      Designation   @relation(fields: [designationId], references: [id])
+  jurisdiction     Jurisdiction? @relation(fields: [jurisdictionId], references: [id])
+  staff            Staff         @relation(fields: [staffId], references: [id])
+
+  @@map("staff_designation")
+}
+
+model Jurisdiction {
+  id                String             @id @default(uuid()) @db.Uuid
+  stateCode         String             @map("state_code") @db.VarChar(10)
+  districtCode      String?            @map("district_code") @db.VarChar(10)
+  divisionCode      String?            @map("division_code") @db.VarChar(10)
+  mandalCode        String?            @map("mandal_code") @db.VarChar(10)
+  villageCodes      String[]           @default([]) @map("village_codes")
+  isDeleted         Boolean            @default(false) @map("is_deleted")
+  createdTimeStamp  DateTime           @default(now()) @map("created_timestamp")
+  updatedTimeStamp  DateTime?          @updatedAt @map("updated_timestamp")
+  applications      Application[]
+  staffDesignations StaffDesignation[]
+
+  @@map("jurisdiction")
+}
+
+model Applicant {
+  id               String        @id @default(uuid()) @db.Uuid
+  fullName         String?       @map("full_name") @db.VarChar(255)
+  mobileNumber     String        @unique @map("mobile_number") @db.VarChar(10)
+  gstNumber        String?       @map("gst_number") @db.VarChar(15)
+  aadharNumber     String?       @unique @map("aadhar_number") @db.VarChar(255)
+  panNumber        String?       @map("pan_number") @db.VarChar(10)
+  companyName      String?       @map("company_name") @db.VarChar(255)
+  isDeleted        Boolean       @default(false) @map("is_deleted")
+  createdTimeStamp DateTime      @default(now()) @map("created_timestamp")
+  updatedTimeStamp DateTime?     @updatedAt @map("updated_timestamp")
+  emailID          String?       @map("email_id") @db.VarChar(255)
+  photo            Json?         @map("photo")
+  lastLoginTime    DateTime?     @map("last_login_time")
+  applications     Application[]
+  LegacyData       LegacyData[]
+  License          License[]
+
+  @@map("applicant")
+}
+
+model Application {
+  id                  String              @id @default(uuid()) @db.Uuid
+  applicantId         String              @map("applicant_id") @db.Uuid
+  applicationFormId   String              @map("application_form_id") @db.Uuid
+  jurisdictionId      String?             @map("jurisdiction_id") @db.Uuid
+  formData            Json                @map("form_data")
+  department          Department
+  status              FormStatus
+  isDeleted           Boolean             @default(false) @map("is_deleted")
+  existingLicenseId   String?             @map("existing_license_id") @db.Uuid
+  createdTimeStamp    DateTime            @default(now()) @map("created_timestamp")
+  updatedTimeStamp    DateTime?           @updatedAt @map("updated_timestamp")
+  referenceNo         String?
+  amendmentData       Json?               @map("amendment_data")
+  reportsData         Json?               @map("reports_data")
+  renewalData         Json?               @map("renewal_data")
+  applicant           Applicant           @relation(fields: [applicantId], references: [id])
+  applicationForm     ApplicationForm     @relation(fields: [applicationFormId], references: [id])
+  license             License?            @relation(fields: [existingLicenseId], references: [id])
+  jurisdiction        Jurisdiction?       @relation(fields: [jurisdictionId], references: [id])
+  applicationStatuses ApplicationStatus[]
+
+  @@map("application")
+}
+
+model ApplicationStatus {
+  id               String                 @id @default(uuid()) @db.Uuid
+  applicationId    String                 @map("application_id") @db.Uuid
+  status           ApplicationStageStatus
+  processedById    String?                @map("processed_by_id") @db.Uuid
+  sequenceNumber   Int                    @map("sequence_number")
+  verificationData Json?                  @map("verification_data")
+  remarks          String?
+  actionTaken      Json                   @map("action_taken")
+  designationId    String                 @map("designation_id") @db.Uuid
+  isDeleted        Boolean                @default(false) @map("is_deleted")
+  createdTimeStamp DateTime               @default(now()) @map("created_timestamp")
+  updatedTimeStamp DateTime?              @updatedAt @map("updated_timestamp")
+  stepNumber       String                 @map("step_number") @db.VarChar(50)
+  parentStepNumber String?                @map("parent_step_number") @db.VarChar(50)
+  application      Application            @relation(fields: [applicationId], references: [id])
+  processedBy      Staff?                 @relation(fields: [processedById], references: [id])
+
+  @@map("application_status")
+}
+
+model License {
+  id               String        @id @default(uuid()) @db.Uuid
+  licenseNumber    String        @map("license_number") @db.VarChar(50)
+  isDeleted        Boolean       @default(false) @map("is_deleted")
+  licenseData      Json          @map("license_data")
+  createdTimeStamp DateTime      @default(now()) @map("created_timestamp")
+  updatedTimeStamp DateTime?     @updatedAt @map("updated_timestamp")
+  applicantId      String        @map("applicant_id") @db.Uuid
+  validity         DateTime?     @map("validity")
+  status           FormStatus    @default(APPROVED)
+  applications     Application[]
+  applicant        Applicant     @relation(fields: [applicantId], references: [id])
+  seasonalInspections SeasonalInspection[]
+
+  @@map("license")
+}
+
+model ApplicationForm {
+  id               String        @id @default(uuid()) @db.Uuid
+  name             String        @map("name") @db.VarChar(100)
+  department       Department
+  category         Category
+  level            Level
+  subCategory      String        @map("sub_category")
+  type             Type
+  flowConfig       Json          @map("flow_config")
+  version          Int           @map("version")
+  isDeleted        Boolean       @default(false) @map("is_deleted")
+  createdTimeStamp DateTime      @default(now()) @map("created_timestamp")
+  updatedTimeStamp DateTime?     @updatedAt @map("updated_timestamp")
+  amendmentType    String?       @map("amendment_type") @db.VarChar(100)
+  applications     Application[]
+
+  @@map("application_form")
+}
+
+model LegacyData {
+  id                 String                  @id @default(uuid()) @db.Uuid
+  licenseNumber      String?                 @map("license_number") @db.VarChar(50)
+  department         Department
+  category           Category
+  level              Level?
+  subCategory        String?                 @map("sub_category")
+  dateOfLicenseIssue DateTime?               @map("date_of_license_issue")
+  dateOfValidity     DateTime?               @map("date_of_validity")
+  licenseData        Json                    @map("license_data")
+  documentUpload     Json?                   @map("document_upload")
+  isDeleted          Boolean                 @default(false) @map("is_deleted")
+  createdTimeStamp   DateTime                @default(now()) @map("created_timestamp")
+  updatedTimeStamp   DateTime?               @updatedAt @map("updated_timestamp")
+  applicantId        String?                 @map("applicant_id") @db.Uuid
+  oldLicenseNumber   String?                 @map("old_license_number") @db.VarChar(50)
+  status             ApplicationStageStatus?
+  districtCode       String?                 @map("district_code") @db.VarChar(10)
+  divisionCode       String?                 @map("division_code") @db.VarChar(10)
+  mandalCode         String?                 @map("mandal_code") @db.VarChar(10)
+  applicant          Applicant?              @relation(fields: [applicantId], references: [id])
+
+  @@map("legacy_data")
+}
+
+model FertilizersCategories {
+  id                       String                     @id @default(uuid()) @db.Uuid
+  section                  Department
+  name                     String
+  isDeleted                Boolean                    @default(false) @map("is_deleted")
+  createdTimeStamp         DateTime                   @default(now()) @map("created_timestamp")
+  updatedTimeStamp         DateTime?                  @updatedAt @map("updated_timestamp")
+  FertilizersSubcategories FertilizersSubcategories[]
+
+  @@unique([section, name])
+  @@map("fertilizers_categories")
+}
+
+model FertilizersSubcategories {
+  id               String                @id @default(uuid()) @db.Uuid
+  categoryId       String                @map("category_id") @db.Uuid
+  name             String
+  stateName        String?               @map("state_name")
+  isDeleted        Boolean               @default(false) @map("is_deleted")
+  createdTimeStamp DateTime              @default(now()) @map("created_timestamp")
+  updatedTimeStamp DateTime?             @updatedAt @map("updated_timestamp")
+  grades           FertilizersGrades[]
+  category         FertilizersCategories @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, name, stateName])
+  @@map("fertilizers_sub_categories")
+}
+
+model FertilizersGrades {
+  id               String                   @id @default(uuid()) @db.Uuid
+  subCategoryId    String                   @map("subCategory_id") @db.Uuid
+  name             String
+  type             FertilizersGradeType     @default(NON_NBS)
+  isDeleted        Boolean                  @default(false) @map("is_deleted")
+  createdTimeStamp DateTime                 @default(now()) @map("created_timestamp")
+  updatedTimeStamp DateTime?                @updatedAt @map("updated_timestamp")
+  subCategory      FertilizersSubcategories @relation(fields: [subCategoryId], references: [id], onDelete: Cascade)
+
+  @@unique([subCategoryId, name, isDeleted])
+  @@map("fertilizers_grades")
+}
+
+model ImportedLicenses {
+  id                 String     @id @default(uuid()) @db.Uuid
+  licenseNumber      String     @map("license_number") @db.VarChar(50)
+  licenseData        Json       @map("license_data")
+  isDeleted          Boolean    @default(false) @map("is_deleted")
+  createdTimeStamp   DateTime   @default(now()) @map("created_timestamp")
+  updatedTimeStamp   DateTime?  @updatedAt @map("updated_timestamp")
+  department         Department
+  category           Category
+  level              Level?
+  subCategory        String?    @map("sub_category")
+  dateOfLicenseIssue DateTime?  @map("date_of_license_issue")
+  dateOfValidity     DateTime?  @map("date_of_validity")
+
+  @@map("imported_licenses")
+}
+
+model SeasonalInspection {
+  id                 String        @id @default(uuid()) @db.Uuid
+  licenseNumber      String        @map("license_number") @db.VarChar(50)
+  licenseId          String        @map("license_id") @db.Uuid
+  inspectionData     Json          @map("inspection_data")
+  isDeleted          Boolean       @default(false) @map("is_deleted")
+  createdTimeStamp   DateTime      @default(now()) @map("created_timestamp")
+  updatedTimeStamp   DateTime?     @updatedAt @map("updated_timestamp")
+  processedById      String?       @map("processed_by_id") @db.Uuid
+  season             Json          @map("season")
+  department         Department
+  category           Category
+  level              Level?
+  status             FormStatus
+  subCategory        String?       @map("sub_category")
+  dateOfLicenseIssue DateTime?     @map("date_of_license_issue")
+  dateOfValidity     DateTime?     @map("date_of_validity")
+  year               Int           @map("year")
+  processedBy        Staff?        @relation(fields: [processedById], references: [id])
+  license            License        @relation(fields: [licenseId], references: [id])
+
+  @@map("seasonal_inspections")
+}
+
+enum Type {
+  NEW
+  RENEWAL
+  AMENDMENT
+  REPORTS
+}
+
+enum Department {
+  SEEDS
+  PESTICIDES
+  FERTILIZERS
+  ALL
+}
+
+enum Category {
+  MANUFACTURING
+  MARKETING
+  PCO
+  BIO_PESTICIDES
+  WHOLESALE
+  RETAIL
+  INSECTICIDE_LICENSE
+  COMMERCIAL_PCO_NON_FUMIGATION
+}
+
+enum Level {
+  DISTRICT
+  STATE
+}
+
+enum FormStatus {
+  ACCEPTED
+  PENDING
+  APPROVED
+  REJECTED
+  IN_PROGRESS
+  SUBMITTED
+  COMPLETED
+  RETURNED
+  CANCELLED
+}
+
+enum ApplicationStageStatus {
+  PENDING
+  COMPLETED
+}
+
+enum Privilege {
+  SUPER
+  SEEDS_LEGACY
+  PESTICIDES_LEGACY
+  FERTILIZERS_LEGACY
+  LEGACY_WRITE
+  LEGACY_READ
+  SEEDS_LEGACY_CREATE
+  SEEDS_LEGACY_UPDATE
+  SEEDS_LEGACY_DELETE
+  PESTICIDES_LEGACY_DISTRICT_WRITE
+  PESTICIDES_LEGACY_STATE_WRITE
+  FERTILIZERS_LEGACY_CREATE
+  FERTILIZERS_LEGACY_READ
+  PESTICIDES_LEGACY_READ
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum LoginType {
+  USERNAME_PASSWORD
+  OTP
+}
+
+enum FertilizersGradeType {
+  NBS
+  NON_NBS
+}

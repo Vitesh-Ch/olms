@@ -1,0 +1,65 @@
+# .github/workflows/build.yml
+name: build-olms
+#on:
+  #push:
+    #branches:
+      #- develop
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Specify the branch to run the workflow'
+        required: true
+jobs:
+  get-vars:
+    runs-on: ubuntu-latest
+    environment: dev-olms
+    outputs:
+      app_env: ${{ steps.set-vars.outputs.app_env }}
+      UPLOAD_DIR_LOCAL: ${{ steps.set-vars.outputs.UPLOAD_DIR_LOCAL }}
+      BASE_URL_LOCAL: ${{ steps.set-vars.outputs.BASE_URL_LOCAL }}
+      NEXTAUTH_URL: ${{ steps.set-vars.outputs.NEXTAUTH_URL }}
+      AADHAAR_VERIFICATION_URL: ${{ steps.set-vars.outputs.AADHAAR_VERIFICATION_URL }}
+      NEXTAUTHCFMS_GATEWAY_URL_URL: ${{ steps.set-vars.outputs.CFMS_GATEWAY_URL }}
+      SMS_REQUEST_URL: ${{ steps.set-vars.outputs.SMS_REQUEST_URL }}
+      SMS_REQUEST_URL_DLT: ${{ steps.set-vars.outputs.SMS_REQUEST_URL_DLT }}
+      CFMS_GATEWAY_URL: ${{ steps.set-vars.outputs.CFMS_GATEWAY_URL }}
+
+    steps:
+      - name: Set environment variables from GitHub
+        id: set-vars
+        run: |
+          echo "UPLOAD_DIR_LOCAL=${{ vars.UPLOAD_DIR_LOCAL }}" >> $GITHUB_OUTPUT
+          echo "BASE_URL_LOCAL=${{ vars.BASE_URL_LOCAL }}" >> $GITHUB_OUTPUT
+          echo "NEXTAUTH_URL=${{ vars.NEXTAUTH_URL }}" >> $GITHUB_OUTPUT
+          echo "AADHAAR_VERIFICATION_URL=${{ vars.AADHAAR_VERIFICATION_URL }}" >> $GITHUB_OUTPUT
+          echo "CFMS_GATEWAY_URL=${{ vars.CFMS_GATEWAY_URL }}" >> $GITHUB_OUTPUT
+          echo "SMS_REQUEST_URL=${{ vars.SMS_REQUEST_URL }}" >> $GITHUB_OUTPUT
+          echo "SMS_REQUEST_URL_DLT=${{ vars.SMS_REQUEST_URL_DLT }}" >> $GITHUB_OUTPUT
+  call-olms-build:
+    needs: get-vars
+    uses: symphonize/sym-git-actions/.github/workflows/olms-build.yml@main
+    with:
+      app-name: olms
+      app-env: dev
+      environment: dev-olms
+      REGISTRY_URL: 192.168.200.114:5000
+      UPLOAD_DIR_LOCAL: ${{ needs.get-vars.outputs.UPLOAD_DIR_LOCAL}}
+      BASE_URL_LOCAL: ${{ needs.get-vars.outputs.BASE_URL_LOCAL }}
+      NEXTAUTH_URL: ${{ needs.get-vars.outputs.NEXTAUTH_URL}}
+      AADHAAR_VERIFICATION_URL: ${{ needs.get-vars.outputs.AADHAAR_VERIFICATION_URL }}
+      CFMS_GATEWAY_URL: ${{ needs.get-vars.outputs.CFMS_GATEWAY_URL }}
+      SMS_REQUEST_URL: ${{ needs.get-vars.outputs.SMS_REQUEST_URL }}
+      SMS_REQUEST_URL_DLT: ${{ needs.get-vars.outputs.SMS_REQUEST_URL_DLT }}
+    secrets:
+      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}      
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
+      RECAPTCHA_SECRET_KEY: ${{ secrets.RECAPTCHA_SECRET_KEY }}
+      AADHAAR_SECRET_KEY: ${{ secrets.AADHAAR_SECRET_KEY }}
+      NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}
+      TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+      TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+      TWILIO_NUMBER: ${{ secrets.TWILIO_NUMBER }}

@@ -1,0 +1,166 @@
+{
+  "applicantId": "98e475f2-e757-4b68-a6d3-700d89a72456",
+  "jurisdictionId": "05fb6b5d-98d1-4dac-90fb-2a76d4c32ee1",
+  "applicationFormId": "ec6eb1a1-07e1-4c0a-93cc-eb6f3e85cb41",
+  "formData": {
+    "applicantDetails": {
+      "firstName": "John",
+      "middleName": "Doe",
+      "lastName": "Smith",
+      "fatherName": "Robert Smith",
+      "age": 35,
+      "mobileNumber": "9876543210",
+      "aadharNumber": "1234-5678-9123",
+      "companyName": "ABC Corp",
+      "gstNumber": "GST123456789",
+      "landLineNumber": "080-1234567",
+      "panNumber": "ABCDE1234F",
+      "emailID": "john.smith@example.com",
+      "photo": {
+        "name": "john_photo.jpg",
+        "url": "http://example.com/images/john_photo.jpg"
+      }
+    },
+    "residentialAddress": {
+      "doorNo": "123",
+      "location": "Main St",
+      "vtc": "VTC1",
+      "mmc": "MMC1",
+      "subDivision": "SubDiv1",
+      "district": "District1",
+      "state": "State1",
+      "pinCode": "123456"
+    },
+    "postalAddress": {
+      "doorNo": "456",
+      "location": "Highway 101",
+      "vtc": "VTC2",
+      "mmc": "MMC2",
+      "subDivision": "SubDiv2",
+      "district": "District2",
+      "state": "State2",
+      "pinCode": "654321"
+    },
+    "firmName": "ABC Enterprises",
+    "firmCapacity": "Manufacturer",
+    "placeOfSaleAddress": {
+      "doorNo": "789",
+      "location": "Market Road",
+      "vtc": "VTC3",
+      "mmc": "MMC3",
+      "subDivision": "SubDiv3",
+      "district": "District3",
+      "state": "State3",
+      "pinCode": "789012"
+    },
+    "storageAddress": [
+      {
+        "doorNo": "321",
+        "location": "Storage Street",
+        "vtc": "VTC4",
+        "mmc": "MMC4",
+        "subDivision": "SubDiv4",
+        "district": "District4",
+        "state": "State4",
+        "pinCode": "321654"
+      }
+    ],
+    "responsiblePersons": [
+      {
+        "name": "Alice Johnson",
+        "age": 40,
+        "fatherName": "Michael Johnson",
+        "designation": "Manager",
+        "residentialAddress": "123 Residential Ave",
+        "postalAddress": "456 Postal Blvd",
+        "mobileNumber": "9876543211",
+        "aadhaar": "2345-6789-1234",
+        "responsibleFor": "Managing sales"
+      }
+    ],
+    "sourceCertificateDetails": [
+      {
+        "slNo": "SC001",
+        "firmName": "XYZ Corp",
+        "firmAddress": "1234 Business Lane",
+        "licenseNumber": "LIC1234",
+        "expiryDate": "2025-12-31",
+        "url": "http://example.com/certificates/sc001"
+      }
+    ],
+    "requiredDocuments": {
+      "legalDocuments": [
+        {
+          "name": "Legal Document 1",
+          "url": "http://example.com/documents/legal_doc1.pdf"
+        }
+      ],
+      "dayToDayActivities": [
+        {
+          "name": "Activity Log",
+          "url": "http://example.com/documents/activity_log.pdf"
+        }
+      ],
+      "signature": {
+        "name": "Signature Document",
+        "url": "http://example.com/documents/signature.jpg"
+      },
+      "chalana": [
+        {
+          "name": "Chalana 1",
+          "url": "http://example.com/documents/chalana1.pdf"
+        }
+      ],
+      "requestLetter": [
+        {
+          "name": "Request Letter",
+          "url": "http://example.com/documents/request_letter.pdf"
+        }
+      ],
+      "applicationInFormA": [
+        {
+          "name": "Application Form A",
+          "url": "http://example.com/documents/application_form_a.pdf"
+        }
+      ],
+      "proofOfOwnership": [
+        {
+          "name": "Proof of Ownership",
+          "url": "http://example.com/documents/proof_of_ownership.pdf"
+        }
+      ],
+      "legalCorrespondenceBioData": [
+        {
+          "name": "Legal BioData",
+          "url": "http://example.com/documents/legal_bio_data.pdf"
+        }
+      ],
+      "dayToDayAdminBio": [
+        {
+          "name": "Admin BioData",
+          "url": "http://example.com/documents/admin_bio_data.pdf"
+        }
+      ],
+      "selfDeclaration": [
+        {
+          "name": "Self Declaration",
+          "url": "http://example.com/documents/self_declaration.pdf"
+        }
+      ],
+      "sourceCertificate": [
+        {
+          "name": "Source Certificate",
+          "url": "http://example.com/documents/source_certificate.pdf"
+        }
+      ],
+      "otherDocs": [
+        {
+          "name": "Other Document 1",
+          "url": "http://example.com/documents/other_doc1.pdf"
+        }
+      ]
+    }
+  },
+  "department": "SEEDS",
+  "status": "PENDING"
+}

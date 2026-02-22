@@ -1,0 +1,353 @@
+[
+  {
+    "applicationId": "APP-KARIF-001",
+    "category": "Seeds - District",
+    "address": "123 Main Street, Hyderabad, Telangana 500001",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-002",
+    "category": "Seeds - District",
+    "address": "456 Park Avenue, Secunderabad, Telangana 500003",
+    "status": "In Progress",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-003",
+    "category": "Seeds - District",
+    "address": "789 Gandhi Nagar, Warangal, Telangana 506002",
+    "status": "Completed",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-004",
+    "category": "Seeds - District",
+    "address": "321 Nehru Road, Karimnagar, Telangana 505001",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-005",
+    "category": "Seeds - District",
+    "address": "654 Rajiv Chowk, Nizamabad, Telangana 503001",
+    "status": "In Progress",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-006",
+    "category": "Seeds - District",
+    "address": "987 MG Road, Khammam, Telangana 507001",
+    "status": "Completed",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-007",
+    "category": "Seeds - District",
+    "address": "147 Indira Nagar, Adilabad, Telangana 504001",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-008",
+    "category": "Seeds - District",
+    "address": "258 Surya Nagar, Mahbubnagar, Telangana 509001",
+    "status": "In Progress",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-009",
+    "category": "Seeds - District",
+    "address": "369 Krishna Colony, Nalgonda, Telangana 508001",
+    "status": "Completed",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-010",
+    "category": "Seeds - District",
+    "address": "741 Lakshmi Nagar, Medak, Telangana 502110",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-011",
+    "category": "Seeds - District",
+    "address": "852 Venkateswara Street, Rangareddy, Telangana 500019",
+    "status": "In Progress",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-012",
+    "category": "Seeds - District",
+    "address": "963 Sai Nagar, Sangareddy, Telangana 502001",
+    "status": "Completed",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-013",
+    "category": "Seeds - District",
+    "address": "159 Ram Nagar, Siddipet, Telangana 502103",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-014",
+    "category": "Seeds - District",
+    "address": "357 Hanuman Street, Jagtial, Telangana 505327",
+    "status": "In Progress",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-015",
+    "category": "Seeds - District",
+    "address": "468 Durga Colony, Peddapalli, Telangana 505172",
+    "status": "Completed",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-016",
+    "category": "Seeds - District",
+    "address": "579 Shiva Nagar, Mancherial, Telangana 504208",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-017",
+    "category": "Seeds - District",
+    "address": "680 Ganesh Street, Nirmal, Telangana 504106",
+    "status": "In Progress",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-018",
+    "category": "Seeds - District",
+    "address": "791 Parvati Nagar, Kamareddy, Telangana 503111",
+    "status": "Completed",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-019",
+    "category": "Seeds - District",
+    "address": "802 Brahma Colony, Sircilla, Telangana 505301",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-020",
+    "category": "Seeds - District",
+    "address": "913 Vishnu Nagar, Korutla, Telangana 505326",
+    "status": "In Progress",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-021",
+    "category": "Seeds - District",
+    "address": "124 Lakshmi Street, Metpally, Telangana 505325",
+    "status": "Completed",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-022",
+    "category": "Seeds - District",
+    "address": "235 Saraswati Nagar, Huzurabad, Telangana 505468",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-023",
+    "category": "Seeds - District",
+    "address": "346 Annapurna Colony, Vemulawada, Telangana 505302",
+    "status": "In Progress",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-024",
+    "category": "Seeds - District",
+    "address": "457 Gayatri Nagar, Bodhan, Telangana 503185",
+    "status": "Completed",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-KARIF-025",
+    "category": "Seeds - District",
+    "address": "568 Radha Nagar, Armoor, Telangana 503224",
+    "status": "Pending",
+    "date": "2025-01-15"
+  },
+  {
+    "applicationId": "APP-RABI-001",
+    "category": "Seeds - District",
+    "address": "111 Old Market Road, Hyderabad, Telangana 500001",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-002",
+    "category": "Seeds - District",
+    "address": "222 Heritage Street, Secunderabad, Telangana 500003",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-003",
+    "category": "Seeds - District",
+    "address": "333 Traditional Lane, Warangal, Telangana 506002",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-004",
+    "category": "Seeds - District",
+    "address": "444 Classic Avenue, Karimnagar, Telangana 505001",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-005",
+    "category": "Seeds - District",
+    "address": "555 Vintage Road, Nizamabad, Telangana 503001",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-006",
+    "category": "Seeds - District",
+    "address": "666 Historical Street, Khammam, Telangana 507001",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-007",
+    "category": "Seeds - District",
+    "address": "777 Ancient Lane, Adilabad, Telangana 504001",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-008",
+    "category": "Seeds - District",
+    "address": "888 Old Town Road, Mahbubnagar, Telangana 509001",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-009",
+    "category": "Seeds - District",
+    "address": "999 Heritage Colony, Nalgonda, Telangana 508001",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-010",
+    "category": "Seeds - District",
+    "address": "101 Traditional Nagar, Medak, Telangana 502110",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-011",
+    "category": "Seeds - District",
+    "address": "202 Classic Street, Rangareddy, Telangana 500019",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-012",
+    "category": "Seeds - District",
+    "address": "303 Vintage Avenue, Sangareddy, Telangana 502001",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-013",
+    "category": "Seeds - District",
+    "address": "404 Historical Lane, Siddipet, Telangana 502103",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-014",
+    "category": "Seeds - District",
+    "address": "505 Ancient Road, Jagtial, Telangana 505327",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-015",
+    "category": "Seeds - District",
+    "address": "606 Old Colony, Peddapalli, Telangana 505172",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-016",
+    "category": "Seeds - District",
+    "address": "707 Heritage Street, Mancherial, Telangana 504208",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-017",
+    "category": "Seeds - District",
+    "address": "808 Traditional Avenue, Nirmal, Telangana 504106",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-018",
+    "category": "Seeds - District",
+    "address": "909 Classic Lane, Kamareddy, Telangana 503111",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-019",
+    "category": "Seeds - District",
+    "address": "110 Vintage Road, Sircilla, Telangana 505301",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-020",
+    "category": "Seeds - District",
+    "address": "220 Historical Street, Korutla, Telangana 505326",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-021",
+    "category": "Seeds - District",
+    "address": "330 Ancient Nagar, Metpally, Telangana 505325",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-022",
+    "category": "Seeds - District",
+    "address": "440 Old Town Lane, Huzurabad, Telangana 505468",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-023",
+    "category": "Seeds - District",
+    "address": "550 Heritage Colony, Vemulawada, Telangana 505302",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-024",
+    "category": "Seeds - District",
+    "address": "660 Traditional Street, Bodhan, Telangana 503185",
+    "status": "Completed",
+    "date": "2024-07-15"
+  },
+  {
+    "applicationId": "APP-RABI-025",
+    "category": "Seeds - District",
+    "address": "770 Classic Avenue, Armoor, Telangana 503224",
+    "status": "Completed",
+    "date": "2024-07-15"
+  }
+]
+
